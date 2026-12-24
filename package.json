@@ -1,0 +1,59 @@
+{
+  "name": "@mohmad-dev/webhook-verify",
+  "version": "1.0.0",
+  "description": "Zero-dependency Web Crypto webhook signature verification for Stripe, GitHub, Shopify, Slack, and Lemon Squeezy (Node 18+, Cloudflare Workers, Vercel Edge, Deno).",
+  "keywords": [
+    "webhooks",
+    "security",
+    "hmac",
+    "stripe",
+    "github",
+    "shopify",
+    "slack",
+    "lemonsqueezy",
+    "edge",
+    "nextjs",
+    "typescript"
+  ],
+  "homepage": "https://github.com/mohmad-dev/webhook-verify",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mohmad-dev/webhook-verify.git"
+  },
+  "license": "MIT",
+  "author": "mohmad-dev <dev.moe.ahmed@gmail.com>",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --dts --clean",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run typecheck && npm run test && npm run build"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsup": "^8.4.0",
+    "typescript": "^5.8.0",
+    "vitest": "^3.1.0"
+  }
+}
