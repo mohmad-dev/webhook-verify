@@ -43,21 +43,31 @@ export function base64ToBytes(b64: string): Uint8Array | null {
   }
 }
 
+async function getSubtle(): Promise<SubtleCrypto> {
+  if (typeof globalThis.crypto !== 'undefined' && globalThis.crypto.subtle !== undefined) {
+    return globalThis.crypto.subtle;
+  }
+
+  const nodeCrypto = await import('node:crypto');
+  return nodeCrypto.webcrypto.subtle as unknown as SubtleCrypto;
+}
+
 export async function computeHmacBytes(
   secret: string | Uint8Array,
   payload: string | Uint8Array,
   algorithm: HashAlgorithm = 'SHA-256',
 ): Promise<Uint8Array> {
+  const subtle = await getSubtle();
   const keyBytes = toBytes(secret);
   const dataBytes = toBytes(payload);
-  const key = await globalThis.crypto.subtle.importKey(
+  const key = await subtle.importKey(
     'raw',
     keyBytes.buffer.slice(keyBytes.byteOffset, keyBytes.byteOffset + keyBytes.byteLength) as ArrayBuffer,
     { name: 'HMAC', hash: algorithm },
     false,
     ['sign'],
   );
-  const mac = await globalThis.crypto.subtle.sign(
+  const mac = await subtle.sign(
     'HMAC',
     key,
     dataBytes.buffer.slice(dataBytes.byteOffset, dataBytes.byteOffset + dataBytes.byteLength) as ArrayBuffer,
