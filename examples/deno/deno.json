@@ -1,0 +1,8 @@
+{
+  "tasks": {
+    "start": "deno run --allow-net --allow-env=STRIPE_WEBHOOK_SECRET main.ts"
+  },
+  "imports": {
+    "@mohmad-dev/webhook-verify": "npm:@mohmad-dev/webhook-verify@^1.0.0"
+  }
+}

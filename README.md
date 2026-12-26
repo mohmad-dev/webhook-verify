@@ -34,6 +34,8 @@ export async function POST(req: Request) {
 }
 ```
 
+Runnable examples for **Cloudflare Workers** and **Deno** are in [`examples/`](examples/). Whatever the runtime: verify the **raw** request body, never JSON that was parsed and serialized again, and never hard-code the signing secret.
+
 ## Supported Verifiers
 
 - `verifyStripeWebhook` (`Stripe-Signature` + replay tolerance)
