@@ -1,6 +1,6 @@
 {
   "name": "@mohmad-dev/webhook-verify",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Zero-dependency Web Crypto webhook signature verification for Stripe, GitHub, Shopify, Slack, and Lemon Squeezy (Node 18+, Cloudflare Workers, Vercel Edge, Deno).",
   "keywords": [
     "webhooks",
