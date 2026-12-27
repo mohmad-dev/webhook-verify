@@ -1,0 +1,16 @@
+{
+  "name": "webhook-verify-hono-example",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=18.14.1"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.19.20",
+    "@mohmad-dev/webhook-verify": "^1.0.0",
+    "hono": "^4.13.28"
+  }
+}
